@@ -376,7 +376,7 @@
   );
   scrollbar-color: var(--line2) transparent;
   scrollbar-width: thin;
-  animation: surface-in 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  animation: surface-in 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
 }
 
 .reveal-top {
@@ -683,7 +683,7 @@
   border-radius: 18px;
   background: color-mix(in srgb, var(--panel) 52%, var(--bg));
   box-shadow: 0 28px 80px -48px rgba(0, 0, 0, 0.95);
-  animation: surface-in 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) 0.06s both;
+  animation: surface-in 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) 0.06s backwards;
 }
 
 .light .board {
@@ -1628,6 +1628,15 @@
 
   .map-hint {
     display: none;
+  }
+
+  .node-inspector {
+    position: fixed;
+    z-index: 60;
+    right: 10px;
+    bottom: 10px;
+    left: 10px;
+    max-height: 70dvh;
   }
 
   .stat {
