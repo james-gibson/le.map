@@ -16,6 +16,7 @@ export default function NodeInspector({ node, edges, onSelect, onClose }) {
   const connections = node
     ? edges.filter((edge) => edge.from === node.id || edge.to === node.id)
     : []
+  const record = node ? recordUrl(node) : null
 
   return (
     <AnimatePresence>
@@ -115,10 +116,12 @@ export default function NodeInspector({ node, edges, onSelect, onClose }) {
           {node.provides ? <p className="inspector-provides">{node.provides}</p> : null}
 
           <div className="inspector-source">
-            <a href={recordUrl(node)} target="_blank" rel="noreferrer">
-              le.plot record ↗
-            </a>
-            {node.live && node.live !== recordUrl(node).replace(/\/$/, '') ? (
+            {record ? (
+              <a href={record} target="_blank" rel="noreferrer">
+                le.plot record ↗
+              </a>
+            ) : null}
+            {node.live && node.live !== (record ? record.replace(/\/$/, '') : '') ? (
               <a href={node.live} target="_blank" rel="noreferrer">
                 site ↗
               </a>
@@ -169,7 +172,7 @@ export default function NodeInspector({ node, edges, onSelect, onClose }) {
             </div>
           </div>
 
-          <p className="inspector-foot">Every row links back to le.plot.</p>
+          <p className="inspector-foot">Every row links back to its record.</p>
         </motion.aside>
       ) : null}
     </AnimatePresence>

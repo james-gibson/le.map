@@ -59,7 +59,7 @@ export default function FlowMap({ enabled, selected, onSelect, onDeselect, onRep
           count: indices.length,
           on: enabledSet.has(layer.id),
           mid: (start + end) / 2,
-          d: ringArc(start, end, 580, 340),
+          d: ringArc(start, end, 740, 390),
         }
       }),
     [enabledSet],
@@ -364,7 +364,7 @@ export default function FlowMap({ enabled, selected, onSelect, onDeselect, onRep
 
             <g className="ring-tag-layer" aria-hidden="true">
               {layerRanges.map((range) => {
-                const [x, y] = ringPoint(range.mid, 540, 310)
+                const [x, y] = ringPoint(range.mid, 700, 360)
                 return (
                   <text
                     key={range.layer.id}

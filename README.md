@@ -1,23 +1,24 @@
 # le.map
 
 **The lab, as a map.** A progressive ring map drawn from
-[`le.plot`](https://james-gibson.github.io/le.plot/) — the lab's systems as
-records. Sixteen rows sit around a circle; the claims between them are chords,
-because the lab depends on itself more than it depends on anything else.
+[`le.plot`](https://james-gibson.github.io/le.plot/) and the lab's own
+repositories. Twenty-seven rows sit around a circle; thirty claims between them
+are chords, because the lab depends on itself more than it depends on anything
+else.
 
 [**Live demo →**](https://james-gibson.github.io/le.map/)
 
-![le.map with all five layers live](./screenshot.png)
+![le.map with all six layers live](./screenshot.png)
 
 ## How it works
 
-Five layers, grouped by the plot's own three groups:
+Six layers, grouped by the plot's own three groups:
 
 | Group | Layers | What sits there |
 | --- | --- | --- |
-| Deployments | Sites | `le.gume`, `le.gume-shell`, `le.plot`, `le.ad` |
-| The lab | Control · Probes · Trust | `lezz.go`, `ocd-smoke-alarm`, `adhd`, `fire-marshall`, `lezz.sea`, `le.roy`, `pickled-onions`, `isotope`, `lab-safety` |
-| Reading & writing | Index | `synapse`, `qdrant-kb`, `cocoindex` |
+| Deployments | Sites · Seeds | `le.gume`, `le.gume-shell`, `le.plot`, `le.ad`, `le.cogs`, `hweat-penny`; `le.go`, `that-train-dashboard`, `le.railhead`, `isotope-pinbaal` |
+| The lab | Control · Probes · Trust | `lezz.go`, `ocd-smoke-alarm`, `adhd`, `fire-marshall`, `wan-ingress`; `lezz.sea`, `le.roy`; `isotope`, `local-time`, `isotope-baml`, `zaphod`, `pickled-onions`, `lab-safety` |
+| Reading & writing | Index | `synapse`, `qdrant-kb`, `cocoindex`, `skillz` |
 
 Turn a layer on and its cards and chords appear. Hidden layers stay as dashed
 blueprints on the ring, so the shape is visible before it is revealed. `Replay`
@@ -26,8 +27,12 @@ presets.
 
 - **A circle, not a column.** The ring keeps the dense, self-referential edges
   readable: `isotope` receives from the monitor, the lights, the orchestrator,
-  the Gherkin workspace, the safety register and the desk seed; the fire marshal
-  reads the code graph; the claim tool points back at the installer.
+  the Gherkin workspace, the safety register, the desk seed, the WAN front, the
+  skill store, the burned fixture and the BAML port. The ring is why that hub is
+  legible instead of a hairball.
+- **The wider ring.** Besides the plot's rows, the map draws the repositories
+  the lab has grown since: `wan-ingress`, `skillz`, `zaphod`, `le.cogs`,
+  `isotope-pinbaal` and `isotope-baml`.
 - **Two ways to read a line.** Six claims carry an always-on verb. Hover a line,
   or hover/select a node, and the rest of its verbs appear. The inspector lists
   the full verb for every connection.
@@ -35,28 +40,35 @@ presets.
   *source* (a repository), amber is *local only*, rose is *proposal*. There is no
   synthetic p95 or request rate on this map.
 - **Every row is checkable.** Each inspector opens with the entity, kind,
-  language, ports, date and real note, then links to the row's page on
-  `le.plot` (or to the plot itself) and to its live site or source. `Source · le.plot` in the panel and
-  the `le.plot ↗` chip in the toolbar go to the whole plot.
+  language, ports, date and real note. Rows from `le.plot` link to their page on
+  the plot; direct rows link to their live site or repository. `Source · le.plot`
+  in the panel and the `le.plot ↗` chip in the toolbar go to the whole plot.
 
 ## The source material
 
-[`src/data/topology.js`](src/data/topology.js) is transcribed from
-[`le.plot`](https://github.com/james-gibson/le.plot) at commit `f9057ae`
-(`src/lib/plot.ts` and `RELATIONS`):
+[`src/data/topology.js`](src/data/topology.js) is transcribed from:
 
-- **15 rows** from the plot, plus `le.plot` itself as the record that documents
-  them.
-- **18 claims** drawn from `cuttingFrom`, each part's `depends`, and
-  `RELATIONS`. `le.plot` deliberately leaves the internal lab DAG in its rows to
-  keep its canvas readable; this map draws a curated slice of those dependencies
-  as chords.
-- Status is derived from the row's own surface: `live` → published, `repo` →
-  source, `localOnly` → local, and `status: 'proposal'` wins. Nothing is
-  invented; `le.plot` remains the source of truth.
+- [`le.plot`](https://github.com/james-gibson/le.plot) at `f9057ae` —
+  `src/lib/plot.ts` and `RELATIONS`: **20 rows**, plus `le.plot` itself.
+- Six direct repositories: [`wan-ingress`](https://github.com/james-gibson/wan-ingress),
+  [`skillz`](https://github.com/james-gibson/skillz),
+  [`zaphod`](https://github.com/james-gibson/zaphod),
+  [`le.cogs`](https://github.com/james-gibson/le.cogs),
+  [`isotope-pinbaal`](https://github.com/james-gibson/isotope-pinbaal) and
+  [`isotope-baml`](https://github.com/james-gibson/isotope-baml).
+
+That is **27 rows and 30 claims**. The direct claims come from their records:
+`wan-ingress` validates its declaration with `isotope`; `ocd-smoke-alarm` probes
+the WAN front; `skillz` installs and doctors it and pins 42i; `zaphod` validates
+its isotope set with `isotope`; `isotope-baml` ports the lattice from it. The
+seed cuts, the railhead/local-time chain and the rest come from `le.plot`.
+
+Status is derived from the row's own surface: `live` → published, `repo` →
+source, `localOnly` → local, and `status: 'proposal'` wins. Nothing is invented;
+`le.plot` and the repositories remain the source of truth.
 
 The ring geometry is computed from the record: nodes are placed at
-`360 / 16` intervals around an ellipse, and every edge is a quadratic chord
+`360 / 27` intervals around an ellipse, and every edge is a quadratic chord
 pulled toward the centre. Adding a row means adding an object, not moving
 pixels.
 
@@ -86,4 +98,4 @@ is not available on an ephemeral runner.
 
 Scaffolded from `kavyn-seed` (Vite + React 19 + Tailwind CSS v4 + Motion). The
 map is hand-built SVG, CSS and React — no canvas, no charting library. Content
-and claims are from `le.plot`, AGPL-3.0-only.
+and claims are from `le.plot` and the repositories above.

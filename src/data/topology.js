@@ -1,10 +1,11 @@
 /**
  * The real lab, as a map.
  *
- * Curated from le.plot @ f9057ae (src/lib/plot.ts and RELATIONS): 15 of the
- * plot's rows, plus le.plot itself as the record that documents them, and 18
- * claims. Entities, verbs, ports, statuses and notes are transcribed — nothing
- * here is invented. le.plot is the whole plot; this is the control-loop slice.
+ * Curated from le.plot @ f9057ae (20 rows) plus le.plot itself and six direct
+ * repositories (wan-ingress, skillz, zaphod, le.cogs, isotope-pinbaal,
+ * isotope-baml): 27 rows and 30 claims. Entities, verbs, ports, statuses and
+ * notes are transcribed — nothing here is invented. le.plot is the whole plot;
+ * the direct rows are the lab's wider ring.
  *
  * Edges come from the record, not from taste:
  *   - `cuttingFrom` becomes a provenance edge (pink);
@@ -15,7 +16,7 @@
  * repository is source, `localOnly` is local, and `status: 'proposal'` wins.
  */
 
-export const VIEW = { w: 1600, h: 1000 }
+export const VIEW = { w: 1860, h: 1040 }
 export const NODE_W = 160
 export const NODE_H = 68
 
@@ -24,15 +25,23 @@ export const LAYERS = [
     id: 'sites',
     name: 'Sites',
     group: 'Deployments',
-    hint: 'le.gume · shell · plot · desk',
+    hint: 'le.gume · shell · plot · cogs',
     icon: 'BookOpen',
     blurb: 'The published front doors.',
+  },
+  {
+    id: 'seeds',
+    name: 'Seeds',
+    group: 'Deployments',
+    hint: 'le.go · railhead · train',
+    icon: 'Sprout',
+    blurb: 'Cuttings and studies grown from the starter.',
   },
   {
     id: 'control',
     name: 'Control',
     group: 'The lab',
-    hint: 'orchestrator · alarm · display',
+    hint: 'orchestrator · alarm · WAN',
     icon: 'Gauge',
     blurb: 'What starts the lab and shows its state.',
   },
@@ -48,7 +57,7 @@ export const LAYERS = [
     id: 'trust',
     name: 'Trust',
     group: 'The lab',
-    hint: 'isotope · gherkin · safety sheets',
+    hint: 'isotope · BAML · fixtures',
     icon: 'ShieldCheck',
     blurb: 'The shared floor beneath the tools.',
   },
@@ -56,7 +65,7 @@ export const LAYERS = [
     id: 'index',
     name: 'Index',
     group: 'Reading & writing',
-    hint: 'synapse · qdrant · cocoindex',
+    hint: 'synapse · qdrant · skillz',
     icon: 'BrainCircuit',
     blurb: 'The code and vector indexes.',
   },
@@ -138,6 +147,109 @@ const RAW_NODES = [
     note: 'The seed that holds no content. A seed takes a desk, leaves a link, and silence returns the desk to the row.',
   },
   {
+    id: 'le.cogs',
+    layer: 'sites',
+    name: 'le.cogs',
+    entity: 'le.cogs',
+    role: 'site · TypeScript',
+    icon: 'Monitor',
+    status: 'live',
+    kind: 'site',
+    language: 'TypeScript',
+    repo: 'james-gibson/le.cogs',
+    live: 'https://james-gibson.github.io/le.cogs',
+    plot: false,
+    note: 'The cost of goods: a staged month-end, three counts of one token bill, and the smoke-alarm that closes them.',
+  },
+  {
+    id: 'hweat-penny',
+    layer: 'sites',
+    name: 'hweat-penny',
+    entity: 'hweat-penny',
+    role: 'app · TypeScript',
+    icon: 'CircleDollarSign',
+    status: 'live',
+    kind: 'app',
+    language: 'TypeScript',
+    since: '2026-11-14',
+    repo: 'james-gibson/hweat-penny',
+    live: 'https://james-gibson.github.io/hweat-penny',
+    provides: 'a single-page explainer of the penny, the rotation and the isotope, with a voice',
+    note: 'A sales pitch for the cost of the lab’s rotations — the same numbers, written as a bill.',
+  },
+  {
+    id: 'le.go',
+    layer: 'seeds',
+    name: 'le.go',
+    entity: 'le.go',
+    role: 'seed · rung 1',
+    icon: 'BookOpen',
+    status: 'live',
+    kind: 'seed',
+    language: 'TypeScript',
+    since: '2026-11-15',
+    rung: 1,
+    front: '/docs/01-parable',
+    ships: ['silverskin'],
+    repo: 'james-gibson/le.go',
+    live: 'https://james-gibson.github.io/le.go',
+    note: 'An educational deploy of the seed: how a citation became a magic string, and how to snap it back into bricks.',
+  },
+  {
+    id: 'that-train-dashboard',
+    layer: 'seeds',
+    name: 'train-dashboard',
+    entity: 'that-train-dashboard',
+    role: 'seed · rung 1',
+    icon: 'TrainFront',
+    status: 'live',
+    kind: 'seed',
+    language: 'TypeScript',
+    since: '2026-11-12',
+    rung: 1,
+    front: '/brief/mission',
+    ships: [],
+    repo: 'james-gibson/that-train-dashboard',
+    live: 'https://james-gibson.github.io/that-train-dashboard',
+    note: 'A research team’s dashboard for economic studies run as simulations, with the studies register behind it.',
+  },
+  {
+    id: 'le.railhead',
+    layer: 'seeds',
+    name: 'le.railhead',
+    entity: 'le.railhead',
+    role: 'seed · rung 1',
+    icon: 'Map',
+    status: 'live',
+    kind: 'seed',
+    language: 'TypeScript',
+    since: '2026-11-14',
+    rung: 1,
+    front: '/brief/what-railhead-is',
+    ships: [],
+    repo: 'james-gibson/le.railhead',
+    live: 'https://james-gibson.github.io/le.railhead',
+    note: 'A local-time record of somebody else’s RL environment, kept to the starter’s rules.',
+  },
+  {
+    id: 'isotope-pinbaal',
+    layer: 'seeds',
+    name: 'isotope-pinbaal',
+    entity: 'isotope-pinbaal',
+    role: 'seed · 42i',
+    icon: 'CircleDot',
+    status: 'live',
+    kind: 'seed',
+    language: 'TypeScript',
+    rung: null,
+    front: '/',
+    ships: [],
+    repo: 'james-gibson/isotope-pinbaal',
+    live: 'https://james-gibson.github.io/isotope-pinbaal',
+    plot: false,
+    note: 'A le.gume seed: a pinball machine as a chain of 42i isotopes, and where refusal and precedence live.',
+  },
+  {
     id: 'lezz.go',
     layer: 'control',
     name: 'lezz.go',
@@ -211,6 +323,22 @@ const RAW_NODES = [
     note: 'A fire marshal board does not report the show: it counts occupancy, names the exits and shows the alarm.',
   },
   {
+    id: 'wan-ingress',
+    layer: 'control',
+    name: 'wan-ingress',
+    entity: 'wan-ingress',
+    role: 'tool · Go',
+    icon: 'Network',
+    status: 'source',
+    kind: 'tool',
+    language: 'Go',
+    ports: [{ port: 8443, purpose: 'loopback bind in the skillz ops profile' }],
+    repo: 'james-gibson/wan-ingress',
+    plot: false,
+    provides: 'a fail-closed WAN front: resolve by agreement, forward only through a signed border',
+    note: 'A thin WAN-facing front that accepts every inbound name, quarantines the unknown, and forwards only agreed routes.',
+  },
+  {
     id: 'lezz.sea',
     layer: 'probes',
     name: 'lezz.sea',
@@ -240,6 +368,52 @@ const RAW_NODES = [
     live: 'https://james-gibson.github.io/lezz.go',
     provides: 'check, rotate, yield — and `jenkins`, which always yields and announces the yield over mDNS',
     note: 'A proposal, not a binary — the page says which parts exist today.',
+  },
+  {
+    id: 'local-time',
+    layer: 'trust',
+    name: 'local-time',
+    entity: 'local-time',
+    role: 'library · TypeScript',
+    icon: 'Clock',
+    status: 'live',
+    kind: 'library',
+    language: 'TypeScript',
+    since: '2025-09-08',
+    repo: 'james-gibson/local-time',
+    live: 'https://james-gibson.github.io/local-time',
+    provides: 'epochs, keyframes and cross-universe references under stable declarative ids',
+    note: 'The time model the seed sites publish against: one imports its shape, the other emits a universe of the same kind.',
+  },
+  {
+    id: 'isotope-baml',
+    layer: 'trust',
+    name: 'isotope-baml',
+    entity: 'isotope-baml',
+    role: 'library · BAML',
+    icon: 'Atom',
+    status: 'source',
+    kind: 'library',
+    language: 'BAML',
+    repo: 'james-gibson/isotope-baml',
+    plot: false,
+    provides: 'the 42i lattice and gate policy as pure BAML functions, with the Go package as reference',
+    note: 'A standalone port of the 42i lattice — no model, no provider, no network — so it can be checked offline.',
+  },
+  {
+    id: 'zaphod',
+    layer: 'trust',
+    name: 'zaphod',
+    entity: 'zaphod',
+    role: 'fixture · Shell',
+    icon: 'KeyRound',
+    status: 'source',
+    kind: 'tool',
+    language: 'Shell',
+    repo: 'james-gibson/zaphod',
+    plot: false,
+    provides: 'a deliberately burned identity, a fictional knowledge base and the cluster/red-team exercises that use the key',
+    note: 'A test fixture for the lab’s key, webhook and cluster tooling — public on purpose.',
   },
   {
     id: 'pickled-onions',
@@ -334,9 +508,24 @@ const RAW_NODES = [
     provides: 'a memoised pipeline that keeps the vault collection in step with the files',
     note: 'The default engine: a changed file becomes a point without a full rebuild, and its own collection keeps the two indexers comparable.',
   },
+  {
+    id: 'skillz',
+    layer: 'index',
+    name: 'skillz',
+    entity: 'skillz',
+    role: 'tool · Python',
+    icon: 'Boxes',
+    status: 'source',
+    kind: 'tool',
+    language: 'Python',
+    repo: 'james-gibson/skillz',
+    plot: false,
+    provides: 'a canonical, tiered store for agent skills, with a read-only MCP face',
+    note: 'One directory is canon and every other location a view; retired skills are kept, and every adopted skill carries a hash verify recomputes.',
+  },
 ]
 
-export const RING = { cx: 800, cy: 500, rx: 680, ry: 400 }
+export const RING = { cx: 930, cy: 520, rx: 830, ry: 460 }
 export const RING_STEP = 360 / RAW_NODES.length
 export const RING_START = -90
 
@@ -516,6 +705,102 @@ const RAW_EDGES = [
     verb: 'writes into',
     label: 'writes',
   },
+  {
+    id: 'gume-lego',
+    from: 'le.gume',
+    to: 'le.go',
+    kind: 'cut',
+    verb: 'provenance',
+    label: 'cut',
+  },
+  {
+    id: 'gume-train',
+    from: 'le.gume',
+    to: 'that-train-dashboard',
+    kind: 'cut',
+    verb: 'provenance',
+    label: 'cut',
+  },
+  {
+    id: 'gume-railhead',
+    from: 'le.gume',
+    to: 'le.railhead',
+    kind: 'cut',
+    verb: 'provenance',
+    label: 'cut',
+  },
+  {
+    id: 'gume-pinbaal',
+    from: 'le.gume',
+    to: 'isotope-pinbaal',
+    kind: 'cut',
+    verb: 'provenance',
+    label: 'cut',
+  },
+  {
+    id: 'train-railhead',
+    from: 'that-train-dashboard',
+    to: 'le.railhead',
+    kind: 'relation',
+    verb: 'publishes its studies against',
+    label: 'studies',
+  },
+  {
+    id: 'railhead-local',
+    from: 'le.railhead',
+    to: 'local-time',
+    kind: 'relation',
+    verb: 'publishes a universe of',
+    label: 'universe',
+  },
+  {
+    id: 'wan-isotope',
+    from: 'wan-ingress',
+    to: 'isotope',
+    kind: 'depends',
+    verb: 'validates its declaration with',
+    label: 'validates',
+  },
+  {
+    id: 'smoke-wan',
+    from: 'ocd-smoke-alarm',
+    to: 'wan-ingress',
+    kind: 'depends',
+    verb: 'probes through',
+    label: 'probes',
+  },
+  {
+    id: 'skillz-wan',
+    from: 'skillz',
+    to: 'wan-ingress',
+    kind: 'relation',
+    verb: 'installs and doctors',
+    label: 'operates',
+  },
+  {
+    id: 'skillz-isotope',
+    from: 'skillz',
+    to: 'isotope',
+    kind: 'relation',
+    verb: 'pins 42i',
+    label: 'pins',
+  },
+  {
+    id: 'zaphod-isotope',
+    from: 'zaphod',
+    to: 'isotope',
+    kind: 'depends',
+    verb: 'validates its isotope set with',
+    label: 'fixtures',
+  },
+  {
+    id: 'baml-isotope',
+    from: 'isotope-baml',
+    to: 'isotope',
+    kind: 'depends',
+    verb: 'ports the lattice from',
+    label: 'ports',
+  },
 ]
 
 export const NODE_BY_ID = Object.fromEntries(NODES.map((node) => [node.id, node]))
@@ -531,6 +816,7 @@ export const STATUS_LABEL = {
 export const KIND_LABEL = {
   starter: 'starter',
   seed: 'seed',
+  site: 'site',
   library: 'library',
   tool: 'tool',
   app: 'app',
@@ -554,6 +840,7 @@ export function kindLabel(node) {
 
 export function recordUrl(node) {
   if (node.record) return node.record
+  if (node.plot === false) return null
   return `https://james-gibson.github.io/le.plot/plot/${node.id}/`
 }
 

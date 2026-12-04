@@ -6,7 +6,7 @@ import StatsStrip from '@/components/kavyn/stats-strip'
 import { GithubGlyph } from '@/components/kavyn/github-glyph'
 import { EDGES, LAYERS, NODES, NODE_BY_ID, isOpen, statusLabel } from '@/data/topology'
 
-const INITIAL_LAYERS = ['sites', 'control', 'probes']
+const INITIAL_LAYERS = ['sites', 'seeds', 'control', 'probes']
 const OPEN_ORDER = { proposal: 0, local: 1 }
 
 function ordered(layers) {
