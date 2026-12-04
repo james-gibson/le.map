@@ -175,7 +175,7 @@ export default function RevealPanel({
           <div className="mt-1.5 space-y-1">
             <div className="claim-item">
               <span className="legend-line is-cut" aria-hidden="true" />
-              provenance · cut from
+              provenance · cut
             </div>
             <div className="claim-item">
               <span className="legend-line is-depends" aria-hidden="true" />
