@@ -1,55 +1,23 @@
 import { Activity, Boxes, Gauge, Waypoints } from 'lucide-react'
-import { rate } from '@/data/topology'
-
-const SPARK = [7, 10, 9, 13, 12, 15, 14, 18, 16, 19, 18, 21, 20, 22, 21, 23]
-
-function ThroughputSpark({ active }) {
-  const width = 58
-  const height = 16
-  const max = Math.max(...SPARK)
-  const points = SPARK.map((value, index) => {
-    const x = (index / (SPARK.length - 1)) * width
-    const y = height - (value / max) * (height - 3) - 1
-    return `${x.toFixed(1)},${y.toFixed(1)}`
-  }).join(' ')
-  return (
-    <svg
-      className={`stat-spark ${active ? 'is-on' : ''}`}
-      viewBox={`0 0 ${width} ${height}`}
-      preserveAspectRatio="none"
-      aria-hidden="true"
-    >
-      <polyline
-        points={points}
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        vectorEffect="non-scaling-stroke"
-      />
-    </svg>
-  )
-}
 
 export default function StatsStrip({
   nodesCount,
   nodesTotal,
-  flowsCount,
-  flowsTotal,
-  throughput,
-  signals,
+  linesCount,
+  linesTotal,
+  portsCount,
+  openNodes,
   enabledCount,
   layerTotal,
 }) {
-  const critical = signals.filter((node) => node.health === 'crit').length
-  const degraded = signals.filter((node) => node.health === 'warn').length
-  const tone = critical ? 'crit' : degraded ? 'warn' : 'ok'
-  const signalSub = critical
-    ? `${critical} critical · ${degraded} degraded`
-    : degraded
-      ? `${degraded} degraded`
-      : 'all clear'
+  const proposals = openNodes.filter((node) => node.status === 'proposal').length
+  const locals = openNodes.filter((node) => node.status === 'local').length
+  const tone = proposals ? 'crit' : locals ? 'warn' : 'ok'
+  const openSub = proposals
+    ? `${proposals} proposal${proposals === 1 ? '' : 's'} · ${locals} local`
+    : locals
+      ? `${locals} local only`
+      : 'nothing local or proposed'
 
   return (
     <div className="stats-strip">
@@ -76,42 +44,39 @@ export default function StatsStrip({
 
       <div className="stat">
         <div className="stat-head">
-          <span className="stat-label">Flows</span>
+          <span className="stat-label">Claims</span>
           <Waypoints size={10} className="text-faint" />
         </div>
         <div className="stat-value-row">
-          <span className="stat-value">{flowsCount}</span>
-          <span className="stat-total">/ {flowsTotal}</span>
+          <span className="stat-value">{linesCount}</span>
+          <span className="stat-total">/ {linesTotal}</span>
         </div>
-        <span className="stat-sub">routes drawn between live nodes</span>
+        <span className="stat-sub">lines between live rows</span>
       </div>
 
       <div className="stat">
         <div className="stat-head">
-          <span className="stat-label">Throughput</span>
+          <span className="stat-label">Ports</span>
           <Gauge size={10} className="text-faint" />
         </div>
         <div className="stat-value-row">
-          <span className="stat-value">{rate(throughput)}</span>
-          <span className="stat-total">req/min</span>
+          <span className="stat-value">{portsCount}</span>
+          <span className="stat-total">sockets</span>
         </div>
-        <div className="stat-foot">
-          <span className="stat-sub">from ingress</span>
-          <ThroughputSpark active={throughput > 0} />
-        </div>
+        <span className="stat-sub">declared by live rows</span>
       </div>
 
       <div className={`stat stat-signal ${tone}`}>
         <div className="stat-head">
-          <span className="stat-label">Signals</span>
+          <span className="stat-label">Open</span>
           <Activity size={10} className="text-faint" />
         </div>
         <div className="stat-value-row">
-          <span className={`stat-value ${tone}`}>{signals.length}</span>
-          <span className="stat-total">{signals.length === 1 ? 'node' : 'nodes'}</span>
+          <span className={`stat-value ${tone}`}>{openNodes.length}</span>
+          <span className="stat-total">{openNodes.length === 1 ? 'row' : 'rows'}</span>
           <span className={`signal-dot ${tone} ml-auto`} />
         </div>
-        <span className="stat-sub">{signalSub}</span>
+        <span className="stat-sub">{openSub}</span>
       </div>
     </div>
   )

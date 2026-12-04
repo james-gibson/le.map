@@ -4,10 +4,10 @@ import FlowMap from '@/components/kavyn/flow-map'
 import RevealPanel from '@/components/kavyn/reveal-panel'
 import StatsStrip from '@/components/kavyn/stats-strip'
 import { GithubGlyph } from '@/components/kavyn/github-glyph'
-import { EDGES, LAYERS, NODES, NODE_BY_ID } from '@/data/topology'
+import { EDGES, LAYERS, NODES, NODE_BY_ID, isOpen, statusLabel } from '@/data/topology'
 
-const INITIAL_LAYERS = ['clients', 'edge', 'services']
-const SEVERITY = { crit: 0, warn: 1, ok: 2 }
+const INITIAL_LAYERS = ['sites', 'control', 'probes']
+const OPEN_ORDER = { proposal: 0, local: 1 }
 
 function ordered(layers) {
   return LAYERS.filter((layer) => layers.includes(layer.id)).map((layer) => layer.id)
@@ -42,26 +42,18 @@ export default function App() {
     () => EDGES.filter((edge) => activeNodeIds.has(edge.from) && activeNodeIds.has(edge.to)),
     [activeNodeIds],
   )
-  const signals = useMemo(
-    () =>
-      activeNodes
-        .filter((node) => node.health !== 'ok')
-        .sort((a, b) => SEVERITY[a.health] - SEVERITY[b.health]),
+  const openNodes = useMemo(
+    () => activeNodes.filter(isOpen).sort((a, b) => OPEN_ORDER[a.status] - OPEN_ORDER[b.status]),
     [activeNodes],
   )
-  const throughput = useMemo(
-    () =>
-      activeEdges
-        .filter((edge) => NODE_BY_ID[edge.from].layer === 'clients')
-        .reduce((total, edge) => total + edge.rpm, 0),
-    [activeEdges],
+  const portsCount = useMemo(
+    () => activeNodes.reduce((total, node) => total + (node.ports?.length ?? 0), 0),
+    [activeNodes],
   )
 
-  const tone = signals.some((node) => node.health === 'crit')
-    ? 'crit'
-    : signals.length > 0
-      ? 'warn'
-      : 'ok'
+  const proposals = openNodes.filter((node) => node.status === 'proposal').length
+  const locals = openNodes.filter((node) => node.status === 'local').length
+  const tone = proposals ? 'crit' : locals ? 'warn' : 'ok'
 
   useEffect(() => {
     document.documentElement.classList.toggle('light', light)
@@ -129,11 +121,11 @@ export default function App() {
   const selectNode = useCallback((id) => setSelected(id), [])
   const deselectNode = useCallback(() => setSelected(null), [])
 
-  const statusText = signals.length === 0 ? 'nominal' : `${signals.length} signal${signals.length === 1 ? '' : 's'}`
+  const statusText = openNodes.length === 0 ? 'all clear' : `${openNodes.length} open`
 
   return (
     <div className="app-shell">
-      <h1 className="sr-only">le.map — a progressive service flow map</h1>
+      <h1 className="sr-only">le.map — the lab, as a map</h1>
 
       <header className="app-header">
         <div className="flex min-w-0 items-center gap-3">
@@ -144,16 +136,18 @@ export default function App() {
             </span>
           </a>
           <span className="header-rule hidden sm:block" />
-          <span className="hidden text-[11px] text-mute sm:inline">progressive flow maps</span>
+          <span className="hidden text-[11px] text-mute sm:inline">the lab, as a map</span>
         </div>
 
         <div className="flex items-center gap-1.5">
           <span
             className={`status-pill ${tone}`}
             title={
-              signals.length === 0
-                ? 'All visible nodes are healthy'
-                : signals.map((node) => `${node.name}: ${node.health}`).join(' · ')
+              openNodes.length === 0
+                ? 'Nothing local or proposed beneath the enabled layers'
+                : openNodes
+                    .map((node) => `${node.entity}: ${statusLabel(node.status)}`)
+                    .join(' · ')
             }
           >
             <span className={`signal-dot ${tone} pulse`} />
@@ -188,11 +182,11 @@ export default function App() {
           onPreset={applyPreset}
           onReplay={replayReveal}
           replaying={replaying}
-          signals={signals}
+          signals={openNodes}
           onSelectSignal={selectNode}
         />
 
-        <section className="board" aria-label="Service flow map">
+        <section className="board" aria-label="The lab dependency map">
           <FlowMap
             enabled={enabled}
             selected={selected}
@@ -204,10 +198,10 @@ export default function App() {
           <StatsStrip
             nodesCount={activeNodes.length}
             nodesTotal={NODES.length}
-            flowsCount={activeEdges.length}
-            flowsTotal={EDGES.length}
-            throughput={throughput}
-            signals={signals}
+            linesCount={activeEdges.length}
+            linesTotal={EDGES.length}
+            portsCount={portsCount}
+            openNodes={openNodes}
             enabledCount={enabled.length}
             layerTotal={LAYERS.length}
           />

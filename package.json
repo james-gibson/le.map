@@ -31,5 +31,5 @@
     "oxlint": "^1.94.0",
     "vite": "^8.4.0"
   },
-  "description": "A progressively revealed service flow map built with SVG and CSS."
+  "description": "A progressive ring map of the real lab, drawn from le.plot."
 }

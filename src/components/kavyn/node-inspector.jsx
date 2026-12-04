@@ -3,24 +3,20 @@ import { ArrowDownLeft, ArrowUpRight, X } from 'lucide-react'
 import {
   LAYER_BY_ID,
   NODE_BY_ID,
-  formatRate,
-  healthLabel,
-  latency,
-  rate,
+  RUNG_LABEL,
+  isSeed,
+  kindLabel,
+  recordUrl,
+  repoUrl,
+  statusLabel,
 } from '@/data/topology'
 import { NodeIcon } from './node-icons'
 
-function sparkSeries(node) {
-  let seed = 0
-  for (const ch of node.id) seed += ch.charCodeAt(0)
-  return Array.from({ length: 22 }, (_, i) => {
-    const t = seed * 0.13 + i * 1.7
-    const v = 0.52 + 0.28 * Math.sin(t) + 0.13 * Math.cos(t * 0.42)
-    return Math.max(0.08, Math.min(1, v))
-  })
-}
-
 export default function NodeInspector({ node, edges, onSelect, onClose }) {
+  const connections = node
+    ? edges.filter((edge) => edge.from === node.id || edge.to === node.id)
+    : []
+
   return (
     <AnimatePresence>
       {node ? (
@@ -30,16 +26,18 @@ export default function NodeInspector({ node, edges, onSelect, onClose }) {
           exit={{ opacity: 0, x: 14, scale: 0.97 }}
           transition={{ type: 'spring', stiffness: 420, damping: 34, mass: 0.7 }}
           className="node-inspector"
-          aria-label={`${node.name} details`}
+          aria-label={`${node.entity} details`}
         >
           <div className="inspector-head">
-            <div className={`inspector-icon health-bg-${node.health}`}>
+            <div className={`inspector-icon status-bg-${node.status}`}>
               <NodeIcon name={node.icon} size={16} strokeWidth={1.7} />
             </div>
             <div className="min-w-0 flex-1">
               <div className="flex items-center gap-1.5">
-                <h3 className="truncate text-[13.5px] font-semibold tracking-tight">{node.name}</h3>
-                <span className={`signal-dot ${node.health}`} />
+                <h3 className="truncate text-[13.5px] font-semibold tracking-tight">
+                  {node.entity}
+                </h3>
+                <span className={`signal-dot ${node.status}`} />
               </div>
               <p className="truncate text-[10px] text-mute">
                 {node.role} · {LAYER_BY_ID[node.layer]?.name}
@@ -50,93 +48,128 @@ export default function NodeInspector({ node, edges, onSelect, onClose }) {
             </button>
           </div>
 
-          <p className="mt-3 text-[11px] leading-relaxed text-mute">{node.desc}</p>
+          <p className="mt-3 text-[11px] leading-relaxed text-mute">{node.note}</p>
 
-          <div className="mt-3 flex items-center justify-between">
-            <span className={`health-pill ${node.health}`}>
+          <div className="mt-3 flex items-center justify-between gap-2">
+            <span className={`health-pill ${node.status}`}>
               <span className="signal-dot" />
-              {healthLabel(node.health)}
+              {statusLabel(node.status)}
             </span>
-            <span className="text-[9px] uppercase tracking-[0.14em] text-faint">last 30 min</span>
+            <span className="truncate text-[9px] uppercase tracking-[0.14em] text-faint">
+              since {node.since ?? '—'}
+            </span>
           </div>
 
           <div className="inspector-metrics">
             <div>
-              <span>Ingress</span>
+              <span>Kind</span>
+              <b>{kindLabel(node)}</b>
+            </div>
+            <div>
+              <span>{isSeed(node) ? 'Rung' : 'Language'}</span>
               <b>
-                {rate(node.rpm)}
-                <i>/min</i>
+                {isSeed(node)
+                  ? node.rung
+                    ? `${node.rung} · ${RUNG_LABEL[node.rung]}`
+                    : '—'
+                  : node.language}
               </b>
             </div>
             <div>
-              <span>p95</span>
-              <b>{latency(node.p95)}</b>
-            </div>
-            <div>
-              <span>Errors</span>
-              <b>{node.err === 0 ? '0' : node.err}%</b>
+              <span>{isSeed(node) ? 'Front' : 'Ports'}</span>
+              <b
+                title={
+                  isSeed(node)
+                    ? node.front ?? undefined
+                    : node.ports?.length
+                      ? node.ports.map((entry) => entry.port).join(', ')
+                      : undefined
+                }
+              >
+                {isSeed(node)
+                  ? node.front ?? '—'
+                  : node.ports?.length
+                    ? node.ports.length
+                    : '—'}
+              </b>
             </div>
           </div>
 
-          <div className={`inspector-spark ${node.health}`} aria-hidden="true">
-            <svg viewBox="0 0 112 30" preserveAspectRatio="none">
-              <path
-                d={sparkSeries(node)
-                  .map((v, i, all) => {
-                    const x = (i / (all.length - 1)) * 112
-                    const y = 28 - v * 26
-                    return `${i === 0 ? 'M' : 'L'} ${x.toFixed(1)} ${y.toFixed(1)}`
-                  })
-                  .join(' ')}
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1.4"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                vectorEffect="non-scaling-stroke"
-              />
-            </svg>
+          {!isSeed(node) && node.ports?.length ? (
+            <div className="inspector-ports">
+              {node.ports.map((entry) => (
+                <span key={entry.port} title={entry.purpose}>
+                  <b>{entry.port}</b> {entry.purpose}
+                </span>
+              ))}
+            </div>
+          ) : null}
+
+          {isSeed(node) && node.ships?.length ? (
+            <div className="inspector-ships">
+              <span className="inspector-kicker">Ships</span>
+              <span>{node.ships.join(' · ')}</span>
+            </div>
+          ) : null}
+
+          {node.provides ? <p className="inspector-provides">{node.provides}</p> : null}
+
+          <div className="inspector-source">
+            <a href={recordUrl(node)} target="_blank" rel="noreferrer">
+              le.plot record ↗
+            </a>
+            {node.live && node.live !== recordUrl(node).replace(/\/$/, '') ? (
+              <a href={node.live} target="_blank" rel="noreferrer">
+                site ↗
+              </a>
+            ) : null}
+            {repoUrl(node) ? (
+              <a href={repoUrl(node)} target="_blank" rel="noreferrer">
+                source ↗
+              </a>
+            ) : null}
+            {node.localOnly ? <span>local only</span> : null}
           </div>
 
           <div className="mt-3.5">
             <div className="flex items-center justify-between">
               <span className="inspector-kicker">Connections</span>
-              <span className="font-mono text-[9px] text-faint">
-                {edges.filter((e) => e.from === node.id || e.to === node.id).length}
-              </span>
+              <span className="font-mono text-[9px] text-faint">{connections.length}</span>
             </div>
             <div className="inspector-connections">
-              {edges
-                .filter((e) => e.from === node.id || e.to === node.id)
-                .map((edge) => {
-                  const outgoing = edge.from === node.id
-                  const peer = NODE_BY_ID[outgoing ? edge.to : edge.from]
-                  return (
-                    <button
-                      key={edge.id}
-                      type="button"
-                      className="connection-row"
-                      onClick={() => onSelect(peer.id)}
-                      title={`Inspect ${peer.name}`}
-                    >
-                      <span className={`conn-arrow ${outgoing ? 'out' : 'in'}`}>
-                        {outgoing ? <ArrowUpRight size={11} /> : <ArrowDownLeft size={11} />}
+              {connections.map((edge) => {
+                const outgoing = edge.from === node.id
+                const peer = NODE_BY_ID[outgoing ? edge.to : edge.from]
+                return (
+                  <button
+                    key={edge.id}
+                    type="button"
+                    className="connection-row"
+                    onClick={() => onSelect(peer.id)}
+                    title={`Inspect ${peer.entity}`}
+                  >
+                    <span className={`conn-arrow ${outgoing ? 'out' : 'in'}`}>
+                      {outgoing ? <ArrowUpRight size={11} /> : <ArrowDownLeft size={11} />}
+                    </span>
+                    <span className="min-w-0 flex-1">
+                      <span className="block truncate text-left">{peer.entity}</span>
+                      <span className="block truncate text-left text-[9px] text-faint">
+                        {edge.verb}
                       </span>
-                      <span className="min-w-0 flex-1 truncate text-left">{peer.name}</span>
-                      <span className={`signal-dot ${edge.health}`} />
-                      <span className="font-mono text-[9px] text-faint">{formatRate(edge.rpm)}</span>
-                    </button>
-                  )
-                })}
-              {edges.filter((e) => e.from === node.id || e.to === node.id).length === 0 ? (
+                    </span>
+                    <span className={`edge-dot ${edge.kind}`} />
+                  </button>
+                )
+              })}
+              {connections.length === 0 ? (
                 <p className="px-1 py-2 text-[10px] text-faint">
-                  No live connections beneath the enabled layers.
+                  No live claims beneath the enabled layers.
                 </p>
               ) : null}
             </div>
           </div>
 
-          <p className="inspector-foot">Walk the map by picking a connection.</p>
+          <p className="inspector-foot">Every row links back to le.plot.</p>
         </motion.aside>
       ) : null}
     </AnimatePresence>

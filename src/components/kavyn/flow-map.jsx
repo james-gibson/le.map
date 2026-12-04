@@ -2,15 +2,18 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Layers, Maximize2, Minus, MousePointer2, Play, Plus } from 'lucide-react'
 import {
   EDGES,
+  LAYERS,
   NODES,
   NODE_BY_ID,
   NODE_H,
   NODE_W,
+  RING,
+  RING_START,
+  RING_STEP,
   VIEW,
-  ZONES,
-  healthLabel,
-  latency,
-  rate,
+  ringArc,
+  ringPoint,
+  statusLabel,
 } from '@/data/topology'
 import { NodeIcon } from './node-icons'
 import NodeInspector from './node-inspector'
@@ -18,10 +21,9 @@ import NodeInspector from './node-inspector'
 const clamp = (value, min, max) => Math.min(max, Math.max(min, value))
 
 function flowDuration(edge) {
-  if (edge.telemetry) return 3.4
-  if (edge.rpm > 12000) return 1.05
-  if (edge.rpm > 4000) return 1.35
-  return 1.85
+  if (edge.kind === 'cut') return 2.5
+  if (edge.kind === 'relation') return 2.15
+  return 1.75
 }
 
 export default function FlowMap({ enabled, selected, onSelect, onDeselect, onReplay, replaying }) {
@@ -42,6 +44,25 @@ export default function FlowMap({ enabled, selected, onSelect, onDeselect, onRep
   const activeEdges = useMemo(
     () => EDGES.filter((edge) => activeNodes.has(edge.from) && activeNodes.has(edge.to)),
     [activeNodes],
+  )
+
+  const layerRanges = useMemo(
+    () =>
+      LAYERS.map((layer) => {
+        const indices = NODES.filter((node) => node.layer === layer.id).map((node) => node.index)
+        const first = Math.min(...indices)
+        const last = Math.max(...indices)
+        const start = RING_START + first * RING_STEP - RING_STEP / 2 + 2.4
+        const end = RING_START + last * RING_STEP + RING_STEP / 2 - 2.4
+        return {
+          layer,
+          count: indices.length,
+          on: enabledSet.has(layer.id),
+          mid: (start + end) / 2,
+          d: ringArc(start, end, 580, 340),
+        }
+      }),
+    [enabledSet],
   )
 
   const focusNode = hoverNode ?? selected
@@ -153,23 +174,26 @@ export default function FlowMap({ enabled, selected, onSelect, onDeselect, onRep
     resetView()
   }
 
-  const orderedEdges = useMemo(
-    () => [...EDGES].sort((a, b) => Number(Boolean(b.telemetry)) - Number(Boolean(a.telemetry))),
-    [],
-  )
-
   return (
     <div className="map-frame">
       <div className="map-toolbar">
         <div className="flex min-w-0 items-center gap-2">
           <span className="live-pip" />
-          <span className="truncate text-[12.5px] font-medium tracking-tight">storefront-path</span>
-          <span className="env-chip">prod</span>
-          <span className="hidden text-[10px] text-faint md:inline">us-east-1</span>
+          <span className="truncate text-[12.5px] font-medium tracking-tight">lab-topology</span>
+          <a
+            className="env-chip env-chip-link"
+            href="https://james-gibson.github.io/le.plot/"
+            target="_blank"
+            rel="noreferrer"
+            title="The source record: le.plot"
+          >
+            le.plot ↗
+          </a>
+          <span className="hidden text-[10px] text-faint md:inline">local · the machine</span>
         </div>
         <div className="flex shrink-0 items-center gap-1">
           <span className="mr-1.5 hidden text-[10px] text-faint lg:inline">
-            drag to pan · scroll to zoom
+            drag · zoom · hover a line
           </span>
           <button
             type="button"
@@ -217,7 +241,7 @@ export default function FlowMap({ enabled, selected, onSelect, onDeselect, onRep
           viewBox={`0 0 ${VIEW.w} ${VIEW.h}`}
           preserveAspectRatio="xMidYMid meet"
           role="group"
-          aria-label="Live service flow map"
+          aria-label="The lab, as a dependency map"
           onPointerDown={handlePointerDown}
           onPointerMove={handlePointerMove}
           onPointerUp={endDrag}
@@ -233,54 +257,58 @@ export default function FlowMap({ enabled, selected, onSelect, onDeselect, onRep
           <rect width={VIEW.w} height={VIEW.h} fill="url(#dot-grid)" className="map-grid" />
 
           <g transform={`translate(${view.x} ${view.y}) scale(${view.k})`} className="map-world">
-            {ZONES.map((zone) => {
-              const zoneActive = zone.layers.some((layer) => enabledSet.has(layer))
-              const zoneNodes = NODES.filter(
-                (node) => zone.layers.includes(node.layer) && activeNodes.has(node.id),
-              ).length
-              const zoneTotal = NODES.filter((node) => zone.layers.includes(node.layer)).length
-              return (
-                <g key={zone.id} className={`zone ${zoneActive ? 'is-live' : 'is-off'}`}>
-                  <rect
-                    className="zone-rect"
-                    x={zone.x}
-                    y={zone.y}
-                    width={zone.w}
-                    height={zone.h}
-                    rx={22}
-                  />
-                  <text className="zone-label" x={zone.x + 22} y={zone.y + 32}>
-                    {zone.label}
-                  </text>
-                  <text className="zone-count" x={zone.x + zone.w - 22} y={zone.y + 32}>
-                    {zoneActive
-                      ? zoneNodes === zoneTotal
-                        ? `${zoneTotal} live`
-                        : `${zoneNodes} live · ${zoneTotal - zoneNodes} hidden`
-                      : 'layer off'}
-                  </text>
-                </g>
-              )
-            })}
+            <g className="ring-layer" aria-hidden="true">
+              <ellipse
+                className="ring-orbit"
+                cx={RING.cx}
+                cy={RING.cy}
+                rx={RING.rx}
+                ry={RING.ry}
+              />
+              <ellipse
+                className="ring-inner"
+                cx={RING.cx}
+                cy={RING.cy}
+                rx={RING.rx * 0.62}
+                ry={RING.ry * 0.62}
+              />
+              <ellipse
+                className="ring-inner is-sm"
+                cx={RING.cx}
+                cy={RING.cy}
+                rx={RING.rx * 0.28}
+                ry={RING.ry * 0.28}
+              />
+              {layerRanges.map((range) => (
+                <path
+                  key={range.layer.id}
+                  className={`ring-arc ${range.on ? 'is-on' : 'is-off'}`}
+                  d={range.d}
+                />
+              ))}
+              <circle className="ring-core" cx={RING.cx} cy={RING.cy} r={2.4} />
+            </g>
 
             <g className="edge-layer">
-              {orderedEdges.map((edge) => {
+              {EDGES.map((edge) => {
                 const active = activeNodes.has(edge.from) && activeNodes.has(edge.to)
                 const dim = active && edgeDim(edge)
-                const color = edge.telemetry ? 'var(--tel)' : `var(--h-${edge.health})`
                 return (
                   <g
                     key={edge.id}
                     className={[
                       'edge',
+                      `kind-${edge.kind}`,
                       active ? 'is-active' : 'is-ghost',
-                      edge.telemetry ? 'is-telemetry' : '',
                       dim ? 'is-dim' : '',
                       hoverEdge === edge.id ? 'is-hovered' : '',
                     ]
                       .filter(Boolean)
                       .join(' ')}
-                    style={{ '--edge-color': color, '--flow-dur': `${flowDuration(edge)}s` }}
+                    style={{
+                      '--edge-color': `var(--edge-${edge.kind})`,
+                      '--flow-dur': `${flowDuration(edge)}s`,
+                    }}
                   >
                     <path className="edge-ghost" d={edge.d} />
                     {active ? (
@@ -296,9 +324,7 @@ export default function FlowMap({ enabled, selected, onSelect, onDeselect, onRep
                           }
                         >
                           <title>
-                            {`${NODE_BY_ID[edge.from].name} → ${NODE_BY_ID[edge.to].name} · ${rate(
-                              edge.rpm,
-                            )}/min · ${latency(edge.p95)}`}
+                            {`${NODE_BY_ID[edge.from].entity} → ${NODE_BY_ID[edge.to].entity} · ${edge.verb}`}
                           </title>
                         </path>
                       </>
@@ -310,26 +336,47 @@ export default function FlowMap({ enabled, selected, onSelect, onDeselect, onRep
 
             <g className="edge-label-layer" aria-hidden="true">
               {activeEdges
-                .filter((edge) => !edge.telemetry && edge.labelAt)
+                .filter(
+                  (edge) =>
+                    edge.showLabel &&
+                    edge.labelAt &&
+                    (edge.always ||
+                      hoverEdge === edge.id ||
+                      (focusNode && (edge.from === focusNode || edge.to === focusNode))),
+                )
                 .map((edge) => {
                   const [x, y] = edge.labelAt
                   const dim = edgeDim(edge)
                   return (
                     <g
                       key={edge.id}
-                      className={`edge-label ${dim ? 'is-dim' : ''} ${
+                      className={`edge-label kind-${edge.kind} ${dim ? 'is-dim' : ''} ${
                         hoverEdge === edge.id ? 'is-hovered' : ''
                       }`}
                     >
-                      <text x={x} y={y - 2} textAnchor={edge.labelAnchor}>
-                        <tspan className="edge-label-main">{rate(edge.rpm)}</tspan>
-                        <tspan x={x} dy={11} className="edge-label-sub">
-                          {latency(edge.p95)}
-                        </tspan>
+                      <text x={x} y={y + 3.5} textAnchor={edge.labelAnchor}>
+                        <tspan className="edge-label-main">{edge.label || edge.verb}</tspan>
                       </text>
                     </g>
                   )
                 })}
+            </g>
+
+            <g className="ring-tag-layer" aria-hidden="true">
+              {layerRanges.map((range) => {
+                const [x, y] = ringPoint(range.mid, 540, 310)
+                return (
+                  <text
+                    key={range.layer.id}
+                    className={`ring-tag ${range.on ? 'is-on' : 'is-off'}`}
+                    x={x}
+                    y={y}
+                    textAnchor="middle"
+                  >
+                    {range.layer.name} · {range.count}
+                  </text>
+                )
+              })}
             </g>
 
             <g className="node-layer">
@@ -343,6 +390,7 @@ export default function FlowMap({ enabled, selected, onSelect, onDeselect, onRep
                     transform={`translate(${node.x} ${node.y})`}
                     className={[
                       'node',
+                      `status-${node.status}`,
                       active ? 'is-active' : 'is-ghost',
                       selected === node.id ? 'is-selected' : '',
                       dim ? 'is-dim' : '',
@@ -352,14 +400,16 @@ export default function FlowMap({ enabled, selected, onSelect, onDeselect, onRep
                       .join(' ')}
                     role="button"
                     tabIndex={active ? 0 : -1}
-                    aria-label={`${node.name}, ${healthLabel(node.health)}`}
+                    aria-label={`${node.entity}, ${statusLabel(node.status)}`}
                     aria-pressed={selected === node.id}
                     onClick={(event) => {
                       event.stopPropagation()
                       if (active) onSelect(node.id)
                     }}
                     onPointerEnter={() => active && setHoverNode(node.id)}
-                    onPointerLeave={() => setHoverNode((current) => (current === node.id ? null : current))}
+                    onPointerLeave={() =>
+                      setHoverNode((current) => (current === node.id ? null : current))
+                    }
                     onKeyDown={(event) => {
                       if (!active) return
                       if (event.key === 'Enter' || event.key === ' ') {
@@ -368,20 +418,25 @@ export default function FlowMap({ enabled, selected, onSelect, onDeselect, onRep
                       }
                     }}
                   >
-                    <title>{`${node.name} — ${healthLabel(node.health)} · ${latency(node.p95)}`}</title>
+                    <title>{`${node.entity} — ${statusLabel(node.status)} · ${node.role}`}</title>
                     <rect className="node-shell" width={NODE_W} height={NODE_H} rx={15} />
                     <g className="node-content">
-                      <rect className="node-icon-bg" x={12} y={19} width={30} height={30} rx={9} />
-                      <g transform="translate(19 26)" className="node-icon">
+                      <rect className="node-icon-bg" x={10} y={21} width={26} height={26} rx={8} />
+                      <g transform="translate(15 26)" className="node-icon">
                         <NodeIcon name={node.icon} size={16} strokeWidth={1.7} />
                       </g>
-                      <text className="node-name" x={53} y={33}>
+                      <text className="node-name" x={44} y={33}>
                         {node.name}
                       </text>
-                      <text className="node-role" x={53} y={50}>
+                      <text className="node-role" x={44} y={49}>
                         {node.role}
                       </text>
-                      <circle className={`node-dot ${node.health}`} cx={NODE_W - 16} cy={15} r={3.3} />
+                      <circle
+                        className={`node-dot ${node.status}`}
+                        cx={NODE_W - 16}
+                        cy={15}
+                        r={3.3}
+                      />
                     </g>
                   </g>
                 )
