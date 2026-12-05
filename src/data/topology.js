@@ -106,7 +106,7 @@ const RAW_NODES = [
     ships: ['cornichon', 'dill', 'gherkin', 'piccalilli', 'silverskin'],
     repo: 'james-gibson/le.gume-shell',
     live: 'https://james-gibson.github.io/le.gume-shell',
-    note: 'The cluster, made visual: not “what is this” but “what is running, and what happens if I stop it”.',
+    note: 'The cluster, made visual: not "what is this" but "what is running, and what happens if I stop it".',
   },
   // le.plot is not a row in its own PLOT; it is added here because it is the
   // record this map is drawn from. Its note is the repository's own summary.
@@ -126,7 +126,7 @@ const RAW_NODES = [
     repo: 'james-gibson/le.plot',
     live: 'https://james-gibson.github.io/le.plot',
     record: 'https://james-gibson.github.io/le.plot/',
-    note: 'The seed plot: the lab’s systems as entity tables, with a page behind every row.',
+    note: 'The seed plot: the cuttings taken from le.gume, and the lab they describe, drawn as entity tables on one page.',
   },
   {
     id: 'le.ad',
@@ -144,7 +144,7 @@ const RAW_NODES = [
     ships: [],
     repo: 'james-gibson/le.ad',
     live: 'https://james-gibson.github.io/le.ad',
-    note: 'The seed that holds no content. A seed takes a desk, leaves a link, and silence returns the desk to the row.',
+    note: 'The seed that holds no content. It is a connection point: a seed takes a desk, leaves a link, and silence returns the desk to the row.',
   },
   {
     id: 'le.cogs',
@@ -159,7 +159,7 @@ const RAW_NODES = [
     repo: 'james-gibson/le.cogs',
     live: 'https://james-gibson.github.io/le.cogs',
     plot: false,
-    note: 'The cost of goods: a staged month-end, three counts of one token bill, and the smoke-alarm that closes them.',
+    note: 'The cost of goods: a staged month-end on a staged desktop. Three counts of the same token spend, one document that convicts the thesis, and the monitor that closes them.',
   },
   {
     id: 'hweat-penny',
@@ -175,7 +175,7 @@ const RAW_NODES = [
     repo: 'james-gibson/hweat-penny',
     live: 'https://james-gibson.github.io/hweat-penny',
     provides: 'a single-page explainer of the penny, the rotation and the isotope, with a voice',
-    note: 'A sales pitch for the cost of the lab’s rotations — the same numbers, written as a bill.',
+    note: 'A sales pitch for the cost of the lab’s rotations — the same numbers, written as a bill. The lab calls it le.hweat-penny; the repository does not.',
   },
   {
     id: 'le.go',
@@ -211,7 +211,7 @@ const RAW_NODES = [
     ships: [],
     repo: 'james-gibson/that-train-dashboard',
     live: 'https://james-gibson.github.io/that-train-dashboard',
-    note: 'A research team’s dashboard for economic studies run as simulations, with the studies register behind it.',
+    note: 'The same content contract, a different cast: a research team writes down what the model can and cannot show.',
   },
   {
     id: 'le.railhead',
@@ -229,7 +229,7 @@ const RAW_NODES = [
     ships: [],
     repo: 'james-gibson/le.railhead',
     live: 'https://james-gibson.github.io/le.railhead',
-    note: 'A local-time record of somebody else’s RL environment, kept to the starter’s rules.',
+    note: 'A record of somebody else’s environment, kept to the starter’s rules — and one rule behind them, on purpose, until the next catch-up.',
   },
   {
     id: 'isotope-pinbaal',
@@ -247,7 +247,7 @@ const RAW_NODES = [
     repo: 'james-gibson/isotope-pinbaal',
     live: 'https://james-gibson.github.io/isotope-pinbaal',
     plot: false,
-    note: 'A le.gume seed: a pinball machine as a chain of 42i isotopes, and where refusal and precedence live.',
+    note: 'A le.gume seed that poses one question: a pinball machine is a chain of 42i isotopes — the chain is the transcript, so where do refusal and precedence live?',
   },
   {
     id: 'lezz.go',
@@ -301,7 +301,7 @@ const RAW_NODES = [
     kind: 'tool',
     language: 'Go',
     since: '2026-04-03',
-    ports: [{ port: 9090, purpose: 'MCP and HTTP surface in the shipped example config' }],
+    ports: [{ port: 9090, purpose: 'MCP and HTTP surface in the shipped example config; unset binds an OS-assigned port' }],
     repo: 'james-gibson/adhd',
     provides: 'a lights dashboard for alarm state, and a JSONL log relay that registers as an isotope',
     note: 'The thing that turns a monitor’s state into lights, and its log into something a peer can read.',
@@ -336,7 +336,7 @@ const RAW_NODES = [
     repo: 'james-gibson/wan-ingress',
     plot: false,
     provides: 'a fail-closed WAN front: resolve by agreement, forward only through a signed border',
-    note: 'A thin WAN-facing front that accepts every inbound name, quarantines the unknown, and forwards only agreed routes.',
+    note: 'A thin WAN-facing front that resolves essentially any inbound name into agreed cluster addresses and namespaces, and forwards only through a signed border.',
   },
   {
     id: 'lezz.sea',
@@ -367,7 +367,7 @@ const RAW_NODES = [
     repo: 'james-gibson/lezz.go',
     live: 'https://james-gibson.github.io/lezz.go',
     provides: 'check, rotate, yield — and `jenkins`, which always yields and announces the yield over mDNS',
-    note: 'A proposal, not a binary — the page says which parts exist today.',
+    note: 'Mostly an internal tool, the way a cowhub would be: it accepts a rotation challenge and refuses everything else. A proposal, not a binary — the page says which parts exist today.',
   },
   {
     id: 'local-time',
@@ -383,7 +383,7 @@ const RAW_NODES = [
     repo: 'james-gibson/local-time',
     live: 'https://james-gibson.github.io/local-time',
     provides: 'epochs, keyframes and cross-universe references under stable declarative ids',
-    note: 'The time model the seed sites publish against: one imports its shape, the other emits a universe of the same kind.',
+    note: 'The time model two seed sites publish against: one imports its shape, the other emits a universe of the same kind.',
   },
   {
     id: 'isotope-baml',
@@ -398,7 +398,7 @@ const RAW_NODES = [
     repo: 'james-gibson/isotope-baml',
     plot: false,
     provides: 'the 42i lattice and gate policy as pure BAML functions, with the Go package as reference',
-    note: 'A standalone port of the 42i lattice — no model, no provider, no network — so it can be checked offline.',
+    note: 'The 42i lattice as pure BAML functions: weights, rung thresholds, distance, position, and a gate policy.',
   },
   {
     id: 'zaphod',
@@ -413,7 +413,7 @@ const RAW_NODES = [
     repo: 'james-gibson/zaphod',
     plot: false,
     provides: 'a deliberately burned identity, a fictional knowledge base and the cluster/red-team exercises that use the key',
-    note: 'A test fixture for the lab’s key, webhook and cluster tooling — public on purpose.',
+    note: 'A deliberately burned identity, and a small fictional knowledge base that goes with it — a test fixture for the lab’s key, webhook and cluster tooling.',
   },
   {
     id: 'pickled-onions',
@@ -457,7 +457,7 @@ const RAW_NODES = [
     since: '2026-04-04',
     repo: 'james-gibson/lab-safety',
     provides: 'one safety data sheet per MCP surface, and the checks that would refuse an undeclared one',
-    note: 'The register the plot observes: eight peers and a sheet per surface. The sheets are written; the runtime checks are planned.',
+    note: 'The register the plot observes: eight peers and a sheet per surface. The sheets are written; the runtime checks that would enforce them are still planned, and the row says so.',
   },
   {
     id: 'synapse',
@@ -491,7 +491,7 @@ const RAW_NODES = [
     repo: 'qdrant/mcp-server-qdrant',
     live: 'https://qdrant.tech',
     provides: 'semantic search over the vault as MCP tools, one collection per indexing engine',
-    note: 'The second opinion an agent gets when the chunk store is not enough: same points, two collections.',
+    note: 'The second opinion an agent gets when the chunk store is not enough: same points, two collections, and a payload that keeps public and private apart.',
   },
   {
     id: 'cocoindex',
@@ -505,7 +505,7 @@ const RAW_NODES = [
     language: 'Python',
     repo: 'cocoindex-io/cocoindex',
     live: 'https://cocoindex.io',
-    provides: 'a memoised pipeline that keeps the vault collection in step with the files',
+    provides: 'a memoised pipeline that keeps the vault collection in step with the files, in the same point shape as the hand-rolled indexer',
     note: 'The default engine: a changed file becomes a point without a full rebuild, and its own collection keeps the two indexers comparable.',
   },
   {
@@ -521,7 +521,7 @@ const RAW_NODES = [
     repo: 'james-gibson/skillz',
     plot: false,
     provides: 'a canonical, tiered store for agent skills, with a read-only MCP face',
-    note: 'One directory is canon and every other location a view; retired skills are kept, and every adopted skill carries a hash verify recomputes.',
+    note: 'One directory is canon, the other locations are views, retired skills are kept rather than deleted, and every adopted skill carries a hash that verify recomputes.',
   },
 ]
 
