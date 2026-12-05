@@ -3,7 +3,7 @@
  *
  * Curated from le.plot @ f9057ae (20 rows) plus le.plot itself and six direct
  * repositories (wan-ingress, skillz, zaphod, le.cogs, isotope-pinbaal,
- * isotope-baml): 27 rows and 30 claims. Entities, verbs, ports, statuses and
+ * isotope-baml): 27 rows and 29 claims. Entities, verbs, ports, statuses and
  * notes are transcribed — nothing here is invented. le.plot is the whole plot;
  * the direct rows are the lab's wider ring.
  *
@@ -776,14 +776,6 @@ const RAW_EDGES = [
     kind: 'relation',
     verb: 'installs and doctors',
     label: 'operates',
-  },
-  {
-    id: 'skillz-isotope',
-    from: 'skillz',
-    to: 'isotope',
-    kind: 'relation',
-    verb: 'pins 42i',
-    label: 'pins',
   },
   {
     id: 'zaphod-isotope',

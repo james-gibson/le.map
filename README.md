@@ -2,7 +2,7 @@
 
 **The lab, as a map.** A progressive ring map drawn from
 [`le.plot`](https://james-gibson.github.io/le.plot/) and the lab's own
-repositories. Twenty-seven rows sit around a circle; thirty claims between them
+repositories. Twenty-seven rows sit around a circle; twenty-nine claims between them
 are chords, because the lab depends on itself more than it depends on anything
 else.
 
@@ -57,9 +57,9 @@ presets.
   [`isotope-pinbaal`](https://github.com/james-gibson/isotope-pinbaal) and
   [`isotope-baml`](https://github.com/james-gibson/isotope-baml).
 
-That is **27 rows and 30 claims**. The direct claims come from their records:
+That is **27 rows and 29 claims**. The direct claims come from their records:
 `wan-ingress` validates its declaration with `isotope`; `ocd-smoke-alarm` probes
-the WAN front; `skillz` installs and doctors it and pins 42i; `zaphod` validates
+the WAN front; `skillz` installs and doctors it; `zaphod` validates
 its isotope set with `isotope`; `isotope-baml` ports the lattice from it. The
 seed cuts, the railhead/local-time chain and the rest come from `le.plot`.
 
