@@ -5,8 +5,10 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "node scripts/build-llms.mjs && vite build",
     "lint": "oxlint",
+    "llms": "node scripts/build-llms.mjs",
+    "llms:check": "node scripts/build-llms.mjs --check",
     "preview": "vite preview",
     "postinstall": "python3 ~/skillz/bin/skillz-postinstall || true"
   },

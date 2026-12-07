@@ -8,6 +8,8 @@ else.
 
 [**Live demo →**](https://james-gibson.github.io/le.map/)
 
+**Agent index:** [le.map/llms.txt](https://james-gibson.github.io/le.map/llms.txt)
+
 ![le.map with all six layers live](./screenshot.png)
 
 ## How it works
