@@ -1,0 +1,115 @@
+# le.map
+
+> A progressive ring map of the lab: 27 rows and 29 claims, drawn
+> from le.plot and the repositories it describes. The map is a view; le.plot and the
+> repositories remain the source of truth.
+
+Canonical: https://james-gibson.github.io/le.map/
+Source: https://github.com/james-gibson/le.map
+Topology: https://github.com/james-gibson/le.map/blob/main/src/data/topology.js
+
+## Read this first
+
+- The map: https://james-gibson.github.io/le.map/
+- le.plot, the wider record: https://james-gibson.github.io/le.plot/
+- le.plot's agent index: https://james-gibson.github.io/le.plot/llms.txt
+- le.gume, the starter: https://james-gibson.github.io/le.gume/
+
+## What the status means
+
+- **Published** — the row has a live origin.
+- **Source** — the row is a repository.
+- **Local only** — the row has no public surface.
+- **Proposal** — the row is explicitly declared as a proposal.
+
+There is no synthetic health, p95 or request rate on the map. Status is derived
+from the row's own surface.
+
+## Layers
+
+### Sites (6)
+
+- [le.gume](https://james-gibson.github.io/le.gume) — Published · starter · TypeScript. The starter every site below was cloned from. Its sections are the vocabulary the seeds keep or drop.
+- [le.gume-shell](https://james-gibson.github.io/le.gume-shell) — Published · seed · TypeScript. The cluster, made visual: not "what is this" but "what is running, and what happens if I stop it".
+- [le.plot](https://james-gibson.github.io/le.plot) — Published · seed · TypeScript. The seed plot: the cuttings taken from le.gume, and the lab they describe, drawn as entity tables on one page.
+- [le.ad](https://james-gibson.github.io/le.ad) — Published · seed · TypeScript. The seed that holds no content. It is a connection point: a seed takes a desk, leaves a link, and silence returns the desk to the row.
+- [le.cogs](https://james-gibson.github.io/le.cogs) — Published · site · TypeScript. The cost of goods: a staged month-end on a staged desktop. Three counts of the same token spend, one document that convicts the thesis, and the monitor that closes them.
+- [hweat-penny](https://james-gibson.github.io/hweat-penny) — Published · app · TypeScript. A sales pitch for the cost of the lab’s rotations — the same numbers, written as a bill. The lab calls it le.hweat-penny; the repository does not.
+
+### Seeds (4)
+
+- [le.go](https://james-gibson.github.io/le.go) — Published · seed · TypeScript. An educational deploy of the seed: how a citation became a magic string, and how to snap it back into bricks.
+- [that-train-dashboard](https://james-gibson.github.io/that-train-dashboard) — Published · seed · TypeScript. The same content contract, a different cast: a research team writes down what the model can and cannot show.
+- [le.railhead](https://james-gibson.github.io/le.railhead) — Published · seed · TypeScript. A record of somebody else’s environment, kept to the starter’s rules — and one rule behind them, on purpose, until the next catch-up.
+- [isotope-pinbaal](https://james-gibson.github.io/isotope-pinbaal) — Published · seed · TypeScript. A le.gume seed that poses one question: a pinball machine is a chain of 42i isotopes — the chain is the transcript, so where do refusal and precedence live?
+
+### Control (5)
+
+- [lezz.go](https://james-gibson.github.io/lezz.go) — Published · tool · Go · ports 19100 (discovery registry at /cluster); 19200 (prod alarm block start; alarms run 19200–19202); 19210 (prod adhd block start; MCP servers on 19210–19212). The only row whose job is the other rows: install them, update them, and start a cluster on demand.
+- [ocd-smoke-alarm](https://james-gibson.github.io/le.plot/plot/ocd-smoke-alarm/) — Source · tool · Go · ports 8088 (health, /status and the SSE stream); 19100 (federation base port, slots 19100–19103); 8877 (OAuth mock redirect, when that auth mode is on). One binary, two modes: a terminal UI for triage and a service lezz.go starts as a LaunchAgent.
+- [adhd](https://james-gibson.github.io/le.plot/plot/adhd/) — Source · tool · Go · ports 9090 (MCP and HTTP surface in the shipped example config; unset binds an OS-assigned port). The thing that turns a monitor’s state into lights, and its log into something a peer can read.
+- [fire-marshall](https://james-gibson.github.io/le.plot/plot/fire-marshall/) — Local only · tool · Go · React · ports 19120 (the dashboard, bound to the loopback interface as a lezz service). A fire marshal board does not report the show: it counts occupancy, names the exits and shows the alarm.
+- [wan-ingress](https://github.com/james-gibson/wan-ingress) — Source · tool · Go · ports 8443 (loopback bind in the skillz ops profile). A thin WAN-facing front that resolves essentially any inbound name into agreed cluster addresses and namespaces, and forwards only through a signed border.
+
+### Probes (2)
+
+- [lezz.sea](https://james-gibson.github.io/le.plot/plot/lezz.sea/) — Source · app · Swift. The same information as a terminal and a log file, arranged for a person looking at a window instead.
+- [le.roy](https://james-gibson.github.io/lezz.go) — Proposal · tool · Go. Mostly an internal tool, the way a cowhub would be: it accepts a rotation challenge and refuses everything else. A proposal, not a binary — the page says which parts exist today.
+
+### Trust (6)
+
+- [local-time](https://james-gibson.github.io/local-time) — Published · library · TypeScript. The time model two seed sites publish against: one imports its shape, the other emits a universe of the same kind.
+- [isotope-baml](https://github.com/james-gibson/isotope-baml) — Source · library · BAML. The 42i lattice as pure BAML functions: weights, rung thresholds, distance, position, and a gate policy.
+- [zaphod](https://github.com/james-gibson/zaphod) — Source · tool · Shell. A deliberately burned identity, and a small fictional knowledge base that goes with it — a test fixture for the lab’s key, webhook and cluster tooling.
+- [pickled-onions](https://james-gibson.github.io/le.plot/plot/pickled-onions/) — Source · workspace · Gherkin. Not a runtime: it authors the contract the other tools are tested against, and a seed that disagrees with its tool is the finding.
+- [isotope](https://james-gibson.github.io/le.plot/plot/isotope/) — Source · library · Go. The floor under the lab: every tool asks it the same question before letting a caller act.
+- [lab-safety](https://james-gibson.github.io/le.plot/plot/lab-safety/) — Proposal · tool · Gherkin. The register the plot observes: eight peers and a sheet per surface. The sheets are written; the runtime checks that would enforce them are still planned, and the row says so.
+
+### Index (4)
+
+- [synapse](https://james-gibson.github.io/le.plot/plot/synapse/) — Local only · tool · Elixir · ports 8585 (the MCP server (HTTP)); 8587 (the lab mirror that owns the MCP session). A local service with no published source: the index is on this machine, and so is the mirror that survives its restarts.
+- [qdrant](https://qdrant.tech) — Published · tool · Python. The second opinion an agent gets when the chunk store is not enough: same points, two collections, and a payload that keeps public and private apart.
+- [cocoindex](https://cocoindex.io) — Published · tool · Python. The default engine: a changed file becomes a point without a full rebuild, and its own collection keeps the two indexers comparable.
+- [skillz](https://github.com/james-gibson/skillz) — Source · tool · Python. One directory is canon, the other locations are views, retired skills are kept rather than deleted, and every adopted skill carries a hash that verify recomputes.
+
+## Claims
+
+- `le.gume` provenance `le.gume-shell`
+- `le.gume` provenance `le.plot`
+- `le.gume` provenance `le.ad`
+- `lezz.go` starts and manages `ocd-smoke-alarm`
+- `lezz.go` launches as a subprocess `adhd`
+- `adhd` polls over HTTP and SSE `ocd-smoke-alarm`
+- `fire-marshall` is the counter display to `adhd`
+- `lezz.sea` shows the lights and log of `adhd`
+- `lezz.sea` reads the scenarios and isotopes of `ocd-smoke-alarm`
+- `lezz.go` specifies (as a proposal) `le.roy`
+- `ocd-smoke-alarm` imports `isotope`
+- `adhd` imports `isotope`
+- `lezz.go` imports `isotope`
+- `pickled-onions` feeds `isotope`
+- `lab-safety` reads trust from `isotope`
+- `le.ad` proposes the desk-claim isotope to `isotope`
+- `fire-marshall` resolves its catalogue against `synapse`
+- `cocoindex` writes into `qdrant`
+- `le.gume` provenance `le.go`
+- `le.gume` provenance `that-train-dashboard`
+- `le.gume` provenance `le.railhead`
+- `le.gume` provenance `isotope-pinbaal`
+- `that-train-dashboard` publishes its studies against `le.railhead`
+- `le.railhead` publishes a universe of `local-time`
+- `wan-ingress` validates its declaration with `isotope`
+- `ocd-smoke-alarm` probes through `wan-ingress`
+- `skillz` installs and doctors `wan-ingress`
+- `zaphod` validates its isotope set with `isotope`
+- `isotope-baml` ports the lattice from `isotope`
+
+## Invariants
+
+- A row is a claim, not a health check.
+- The ring geometry is derived from the record; adding a row is adding an object.
+- The map does not auto-discover dependencies. Rows and claims are transcribed
+  from le.plot and the named repositories.
+- The source of truth for a row is its record link, its live origin or its
+  repository, in that order.
+- Do not infer a request rate, availability or test result from this file.
